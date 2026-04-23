@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEADSHOT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #eaeaea;
+  overflow-x: hidden;
+  background: #0b0614;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.22), transparent 45%),
+    radial-gradient(circle at 80% 60%, rgba(124, 58, 237, 0.18), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(109, 40, 217, 0.12), transparent 55%);
+  filter: blur(70px);
+  animation: bgFlow 14s ease-in-out infinite alternate;
+  z-index: -2;
+}
+
+@keyframes bgFlow {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-2%, 2%) scale(1.05); }
+  100% { transform: translate(2%, -2%) scale(1.1); }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.04;
+  z-index: -1;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+  padding: 34px 16px;
+}
+
+header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.logo-wrap {
+  position: relative;
+  width: min(420px, 100%);
+  max-width: 420px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.logo {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 3;
+  transform-origin: center;
+  animation:
+    logoSpectrum 8s linear infinite,
+    logoShake 3.2s ease-in-out infinite;
+}
+
+.logo-wrap::before,
+.logo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("logo.png") center / contain no-repeat;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.logo-wrap::before {
+  opacity: 0.22;
+  transform: translate(1.2px, 0);
+  animation:
+    layerA 4.8s ease-in-out infinite,
+    layerColorA 8s linear infinite;
+}
+
+.logo-wrap::after {
+  opacity: 0.18;
+  transform: translate(-1.2px, 0);
+  animation:
+    layerB 5.2s ease-in-out infinite,
+    layerColorB 8s linear infinite;
+}
+
+@keyframes logoSpectrum {
+  0% {
+    filter: hue-rotate(0deg) saturate(1) brightness(1) drop-shadow(0 0 10px rgba(168, 85, 247, 0.18));
+  }
+  25% {
+    filter: hue-rotate(55deg) saturate(1.2) brightness(1.04) drop-shadow(0 0 16px rgba(34, 211, 238, 0.24));
+  }
+  50% {
+    filter: hue-rotate(115deg) saturate(1.16) brightness(1.05) drop-shadow(0 0 18px rgba(251, 191, 36, 0.22));
+  }
+  75% {
+    filter: hue-rotate(185deg) saturate(1.18) brightness(1.04) drop-shadow(0 0 16px rgba(244, 114, 182, 0.22));
+  }
+  100% {
+    filter: hue-rotate(360deg) saturate(1) brightness(1) drop-shadow(0 0 10px rgba(168, 85, 247, 0.18));
+  }
+}
+
+@keyframes logoShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(0.5px, -0.4px); }
+  40% { transform: translate(-0.4px, 0.5px); }
+  60% { transform: translate(0.3px, 0.2px); }
+  80% { transform: translate(-0.3px, -0.2px); }
+}
+
+@keyframes layerA {
+  0%, 100% { transform: translate(1.2px, 0); }
+  50% { transform: translate(2px, -0.8px); }
+}
+
+@keyframes layerB {
+  0%, 100% { transform: translate(-1.2px, 0); }
+  50% { transform: translate(-2px, 0.8px); }
+}
+
+@keyframes layerColorA {
+  0%, 100% {
+    filter: hue-rotate(0deg) saturate(1.12) brightness(1.06);
+  }
+  50% {
+    filter: hue-rotate(140deg) saturate(1.28) brightness(1.12);
+  }
+}
+
+@keyframes layerColorB {
+  0%, 100% {
+    filter: hue-rotate(45deg) saturate(1.18) brightness(1.08);
+  }
+  50% {
+    filter: hue-rotate(220deg) saturate(1.35) brightness(1.14);
+  }
+}
+
+.card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(168, 85, 247, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.25s;
+}
+
+.btn:hover {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: rgba(168, 85, 247, 0.3);
+  transform: translateY(-1px);
+}
+
+.status {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  color: #d8b4fe;
+}
+
+footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  opacity: 0.45;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #0b0614;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.5s;
+  z-index: 999;
+}
+
+.overlay.active {
+  opacity: 1;
+}
+
+.loader {
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid rgba(168, 85, 247, 0.6);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.collapse {
+  transform: scale(0.98) translateY(10px);
+  opacity: 0;
+  filter: blur(6px);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 26px 14px 28px;
+  }
+
+  header {
+    margin-bottom: 28px;
+  }
+
+  .logo-wrap {
+    width: min(320px, 100%);
+  }
+}
+
+@media (max-width: 420px) {
+  .logo-wrap {
+    width: min(280px, 100%);
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .status {
+    top: 12px;
+    right: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay">
+  <div class="loader"></div>
+  <div style="opacity: 0.5; font-size: 13px;">Переход...</div>
+</div>
+
+<div class="container" id="app">
+
+<header>
+  <div class="logo-wrap">
+    <img src="logo.png" class="logo" alt="HEADSHOT">
+  </div>
+</header>
+
+<main>
+
+<div class="card">
+  <div class="card-title">🤖 Бот продаж</div>
+  <div class="card-desc">Автоматическая система заказов и покупок.</div>
+  <a class="btn redirect" href="https://t.me/hdshotbot">Открыть</a>
+</div>
+
+<div class="card">
+  <div class="card-title">👤 Поддержка</div>
+  <div class="card-desc">Связь с администратором магазина.</div>
+  <a class="btn redirect" href="https://t.me/headshothelp">Связаться</a>
+  <div class="status">online</div>
+</div>
+
+<div class="card">
+  <div class="card-title">💱 Обмен</div>
+  <div class="card-desc">Быстрый обмен криптовалют BTC/LTC.</div>
+  <a class="btn redirect" href="https://t.me/hdshotmoneybot">Перейти</a>
+</div>
+
+<div class="card">
+  <div class="card-title">💬 Чат магазина</div>
+  <div class="card-desc">Общение и актив пользователей.</div>
+  <a class="btn redirect" href="https://t.me/+vrx0muPSTjU0NjYx">Войти</a>
+</div>
+
+<div class="card">
+  <div class="card-title">📢 Новости / Info</div>
+  <div class="card-desc">Обновления и новости магазина.</div>
+  <a class="btn redirect" href="https://t.me/+V116ymvZdmg3MmZh">Смотреть</a>
+</div>
+
+</main>
+
+<footer>
+  HEADSHOT • premium system
+</footer>
+
+</div>
+
+<script>
+const overlay = document.getElementById("overlay");
+const app = document.getElementById("app");
+
+document.querySelectorAll(".redirect").forEach((btn) => {
+  btn.addEventListener("click", function onRedirectClick(e) {
+    e.preventDefault();
+
+    const url = this.href;
+
+    app.classList.add("collapse");
+    overlay.classList.add("active");
+
+    setTimeout(() => {
+      window.location.href = url;
+    }, 2000);
+  });
+});
+</script>
+
+</body>
+</html>
